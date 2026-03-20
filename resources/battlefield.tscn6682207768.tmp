@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://lmd3qn5hphbe"]
+
+[ext_resource type="Script" uid="uid://csmlncrrvy7qw" path="res://Resources/battlefield.gd" id="1_n6jt2"]
+[ext_resource type="Script" uid="uid://bb3jveljxopl8" path="res://resources/unit.gd" id="2_0jdch"]
+[ext_resource type="Script" uid="uid://d1xbn8tn0o73o" path="res://resources/army.gd" id="3_5m24p"]
+
+[sub_resource type="Resource" id="Resource_bu77p"]
+script = ExtResource("2_0jdch")
+name = "Karl Franz"
+metadata/_custom_type_script = "uid://bb3jveljxopl8"
+
+[sub_resource type="Resource" id="Resource_mw1wi"]
+script = ExtResource("2_0jdch")
+name = "Warrior Priest"
+metadata/_custom_type_script = "uid://bb3jveljxopl8"
+
+[sub_resource type="Resource" id="Resource_2mjri"]
+script = ExtResource("2_0jdch")
+name = "Pistolier"
+metadata/_custom_type_script = "uid://bb3jveljxopl8"
+
+[sub_resource type="Resource" id="Resource_rjiu8"]
+script = ExtResource("3_5m24p")
+units = Array[ExtResource("2_0jdch")]([SubResource("Resource_bu77p"), SubResource("Resource_mw1wi"), SubResource("Resource_2mjri")])
+metadata/_custom_type_script = "uid://d1xbn8tn0o73o"
+
+[sub_resource type="Resource" id="Resource_xls7v"]
+script = ExtResource("2_0jdch")
+name = "Tyrion"
+metadata/_custom_type_script = "uid://bb3jveljxopl8"
+
+[sub_resource type="Resource" id="Resource_m445i"]
+script = ExtResource("2_0jdch")
+name = "Mage"
+metadata/_custom_type_script = "uid://bb3jveljxopl8"
+
+[sub_resource type="Resource" id="Resource_2npd2"]
+script = ExtResource("2_0jdch")
+name = "Lothern Sea Archer"
+metadata/_custom_type_script = "uid://bb3jveljxopl8"
+
+[sub_resource type="Resource" id="Resource_3icaf"]
+script = ExtResource("3_5m24p")
+units = Array[ExtResource("2_0jdch")]([SubResource("Resource_xls7v"), SubResource("Resource_m445i"), SubResource("Resource_2npd2")])
+metadata/_custom_type_script = "uid://d1xbn8tn0o73o"
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8ojwj"]
+size = Vector2(100, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0jdch"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5m24p"]
+
+[sub_resource type="Sky" id="Sky_bu77p"]
+sky_material = SubResource("ProceduralSkyMaterial_5m24p")
+
+[sub_resource type="Environment" id="Environment_mw1wi"]
+background_mode = 2
+sky = SubResource("Sky_bu77p")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_n6jt2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ojwj"]
+size = Vector3(90, 1, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5m24p"]
+size = Vector3(90, 1, 40)
+
+[node name="Battlefield" type="Node3D" unique_id=1577255082 node_paths=PackedStringArray("army_one_deployment_zone_shape", "army_two_deployment_zone_shape")]
+script = ExtResource("1_n6jt2")
+army_one = SubResource("Resource_rjiu8")
+army_two = SubResource("Resource_3icaf")
+army_one_deployment_zone_shape = NodePath("ArmyOneDeploymentZone/ArmyOneDeploymentZoneShape")
+army_two_deployment_zone_shape = NodePath("ArmyTwoDeploymentZone/ArmyTwoDeploymentZoneShape")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1511965059]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=168174710]
+mesh = SubResource("PlaneMesh_8ojwj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1783461060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_0jdch")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=850907156]
+environment = SubResource("Environment_mw1wi")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=691683139]
+transform = Transform3D(1, 0, 0, 0, -0.8290376, 0.55919284, 0, -0.55919284, -0.8290376, 0, 0, 0)
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1009362948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3296776, 0)
+mesh = SubResource("CapsuleMesh_n6jt2")
+
+[node name="ArmyOneDeploymentZone" type="Area3D" parent="." unique_id=1803569727]
+
+[node name="ArmyOneDeploymentZoneShape" type="CollisionShape3D" parent="ArmyOneDeploymentZone" unique_id=422828988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 25)
+shape = SubResource("BoxShape3D_8ojwj")
+
+[node name="ArmyTwoDeploymentZone" type="Area3D" parent="." unique_id=1594490043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
+
+[node name="ArmyTwoDeploymentZoneShape" type="CollisionShape3D" parent="ArmyTwoDeploymentZone" unique_id=1110465498]
+shape = SubResource("BoxShape3D_5m24p")
+
+[node name="ArmyOne" type="Node3D" parent="." unique_id=1539808555]
+
+[node name="ArmyTwo" type="Node3D" parent="." unique_id=633154315]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1459838753]
+transform = Transform3D(1, 0, 0, 0, 0.6442571, 0.76480895, 0, -0.76480895, 0.6442571, 0, 33.5132, 54.767303)

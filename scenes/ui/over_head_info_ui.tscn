@@ -1,0 +1,180 @@
+[gd_scene format=3 uid="uid://gexu2rf4bk7p"]
+
+[ext_resource type="Script" uid="uid://bjegaeo1rwdjl" path="res://scenes/ui/over_head_info_ui.gd" id="1_no6on"]
+[ext_resource type="Texture2D" uid="uid://yu8l6jcc6rvd" path="res://icon.svg" id="1_qbrgq"]
+[ext_resource type="Texture2D" uid="uid://cc2o1l5eplvjh" path="res://assets/textures/sprites/placeholders/Circle-0001.png" id="2_h71p5"]
+[ext_resource type="StyleBox" uid="uid://cyl62fr7v2y63" path="res://resources/green_health_bar.tres" id="2_no6on"]
+[ext_resource type="Shader" uid="uid://bh8r3ewrsgbtw" path="res://shaders/circle_frame.gdshader" id="2_pc2bf"]
+[ext_resource type="Texture2D" uid="uid://de3q8vn6afxid" path="res://assets/textures/sprites/placeholders/high-res-white-circle.png" id="3_h71p5"]
+[ext_resource type="StyleBox" uid="uid://ccqdr3k22yufd" path="res://resources/ammo_bar.tres" id="4_nd235"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pc2bf"]
+shader = ExtResource("2_pc2bf")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/radius = 1.0
+shader_parameter/size = Vector2(1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n8xhk"]
+bg_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xlmbh"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_60ia3"]
+bg_color = Color(0.737193, 0.7371929, 0.7371929, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w06ml"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[node name="OverHeadInfoUI" type="VBoxContainer" unique_id=2131408611 node_paths=PackedStringArray("health_bar", "head_container", "head", "head_outline")]
+offset_right = 63.0
+offset_bottom = 94.535034
+size_flags_horizontal = 0
+theme_override_constants/separation = 6
+script = ExtResource("1_no6on")
+health_bar = NodePath("Bars/StatBars/HealthBar")
+head_container = NodePath("HeadContainer")
+head = NodePath("HeadContainer/HeadButton")
+circle = ExtResource("2_h71p5")
+head_outline = NodePath("HeadContainer/HeadOutline")
+
+[node name="HeadContainer" type="Control" parent="." unique_id=1203131266]
+custom_minimum_size = Vector2(63.875, 62)
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="HeadOutline" type="TextureRect" parent="HeadContainer" unique_id=884736092]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_h71p5")
+expand_mode = 4
+
+[node name="HeadButton" type="TextureButton" parent="HeadContainer" unique_id=41651855]
+material = SubResource("ShaderMaterial_pc2bf")
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("1_qbrgq")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Bars" type="Button" parent="." unique_id=48112055]
+custom_minimum_size = Vector2(0, 24.85)
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="StatBars" type="VBoxContainer" parent="Bars" unique_id=1938413974]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -0.8500004
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="HealthBar" type="ProgressBar" parent="Bars/StatBars" unique_id=1885997940]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_n8xhk")
+theme_override_styles/fill = ExtResource("2_no6on")
+value = 50.0
+show_percentage = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Bars/StatBars/HealthBar" unique_id=834069373]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -17.5
+offset_right = 17.5
+offset_bottom = 8.0
+grow_horizontal = 2
+theme_override_constants/separation = 14
+
+[node name="ColorRect" type="ColorRect" parent="Bars/StatBars/HealthBar/HBoxContainer" unique_id=607863706]
+custom_minimum_size = Vector2(3, 5)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 1
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Bars/StatBars/HealthBar/HBoxContainer" unique_id=2115496603]
+custom_minimum_size = Vector2(4, 8)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 1
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Bars/StatBars/HealthBar/HBoxContainer" unique_id=727365348]
+custom_minimum_size = Vector2(3, 5)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 1
+color = Color(0, 0, 0, 1)
+
+[node name="LeadershipBar" type="ProgressBar" parent="Bars/StatBars" unique_id=1371508532]
+visible = false
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_xlmbh")
+theme_override_styles/fill = SubResource("StyleBoxFlat_60ia3")
+value = 100.0
+show_percentage = false
+
+[node name="AmmoBar" type="ProgressBar" parent="Bars/StatBars" unique_id=767658380]
+visible = false
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_w06ml")
+theme_override_styles/fill = ExtResource("4_nd235")
+value = 80.0
+show_percentage = false
+
+[connection signal="gui_input" from="HeadContainer/HeadButton" to="." method="_on_head_button_gui_input"]
+[connection signal="mouse_entered" from="HeadContainer/HeadButton" to="." method="_on_head_button_mouse_entered"]
+[connection signal="mouse_exited" from="HeadContainer/HeadButton" to="." method="_on_head_button_mouse_exited"]
+[connection signal="pressed" from="HeadContainer/HeadButton" to="." method="_on_head_button_pressed"]
+[connection signal="gui_input" from="Bars" to="." method="_on_bars_gui_input"]
+[connection signal="mouse_entered" from="Bars" to="." method="_on_head_button_mouse_entered"]
+[connection signal="mouse_exited" from="Bars" to="." method="_on_head_button_mouse_exited"]
+[connection signal="pressed" from="Bars" to="." method="_on_bars_pressed"]

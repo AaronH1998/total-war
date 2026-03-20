@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cls0eaoyxo16w"]
+
+[ext_resource type="Script" uid="uid://dm4iyihcwi6xy" path="res://scenes/individual.gd" id="1_n2558"]
+[ext_resource type="Shader" uid="uid://cuop3fshe63l5" path="res://shaders/outline.gdshader" id="2_bnbia"]
+[ext_resource type="ArrayMesh" uid="uid://cfg6jp6600qsb" path="res://assets/models/jinx.res" id="2_nqocw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bnbia"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_n2558"]
+material = SubResource("ShaderMaterial_bnbia")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nqocw"]
+render_priority = 0
+shader = ExtResource("2_bnbia")
+shader_parameter/outline_size = 0.04
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_nqocw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vu0ak"]
+height = 4.0
+
+[node name="Individual" type="CharacterBody3D" unique_id=1732228876 node_paths=PackedStringArray("mesh", "outline")]
+collision_layer = 4
+input_ray_pickable = false
+script = ExtResource("1_n2558")
+outline_color = Color(0, 1, 0, 1)
+mesh = NodePath("MeshInstance3D")
+outline = NodePath("Outline")
+mesh_override = ExtResource("2_nqocw")
+
+[node name="Outline" type="MeshInstance3D" parent="." unique_id=1736523085]
+transform = Transform3D(2.535, 0, 0, 0, 2.535, 0, 0, 0, 2.535, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_n2558")
+surface_material_override/0 = SubResource("ShaderMaterial_nqocw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=296716570]
+transform = Transform3D(2.35, 0, 0, 0, 2.35, 0, 0, 0, 2.35, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_nqocw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=547211069]
+shape = SubResource("CapsuleShape3D_vu0ak")

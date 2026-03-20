@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Army" format=3 uid="uid://bsaby00hu3gsg"]
+
+[ext_resource type="Script" uid="uid://bb3jveljxopl8" path="res://resources/unit.gd" id="1_hsj72"]
+[ext_resource type="Script" uid="uid://d1xbn8tn0o73o" path="res://resources/army.gd" id="2_kad7w"]
+
+[sub_resource type="Resource" id="Resource_21s54"]
+script = ExtResource("1_hsj72")
+name = "Bob"
+speed = 20
+max_health = 200
+current_health = 200
+is_lord = true
+metadata/_custom_type_script = "uid://bb3jveljxopl8"
+
+[resource]
+script = ExtResource("2_kad7w")
+units = Array[ExtResource("1_hsj72")]([SubResource("Resource_21s54")])
+metadata/_custom_type_script = "uid://d1xbn8tn0o73o"

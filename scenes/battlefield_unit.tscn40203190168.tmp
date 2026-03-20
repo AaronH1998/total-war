@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dugoxnjvu0ua"]
+
+[ext_resource type="Script" uid="uid://dq0loxrr4sbgw" path="res://scenes/battlefield_unit.gd" id="1_o7ajc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7cd8e"]
+size = Vector3(10, 1, 10)
+
+[node name="BattlefieldUnit" type="CharacterBody3D" unique_id=1660024601 node_paths=PackedStringArray("navigation_agent", "navigation_timer")]
+collision_layer = 2
+script = ExtResource("1_o7ajc")
+navigation_agent = NodePath("NavigationAgent3D")
+navigation_timer = NodePath("NavigationTimer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1761133820]
+shape = SubResource("BoxShape3D_7cd8e")
+debug_color = Color(0.6646766, 0.5077468, 0.19815269, 0.41960785)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1258156822]
+radius = 5.0
+
+[node name="NavigationTimer" type="Timer" parent="." unique_id=757484938]
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_velocity_computed"]
+[connection signal="timeout" from="NavigationTimer" to="." method="_on_navigation_timer_timeout"]

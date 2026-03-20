@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="Army" format=3 uid="uid://cdbwucih87ukn"]
+
+[ext_resource type="Script" uid="uid://bb3jveljxopl8" path="res://resources/unit.gd" id="1_u7k6f"]
+[ext_resource type="Script" uid="uid://d1xbn8tn0o73o" path="res://resources/army.gd" id="2_daxr2"]
+[ext_resource type="Texture2D" uid="uid://yu8l6jcc6rvd" path="res://icon.svg" id="3_daxr2"]
+
+[sub_resource type="Resource" id="Resource_bu77p"]
+script = ExtResource("1_u7k6f")
+name = "Karl Franz"
+is_lord = true
+portrait = ExtResource("3_daxr2")
+metadata/_custom_type_script = "uid://bb3jveljxopl8"
+
+[sub_resource type="Resource" id="Resource_mw1wi"]
+script = ExtResource("1_u7k6f")
+name = "Warrior Priest"
+metadata/_custom_type_script = "uid://bb3jveljxopl8"
+
+[sub_resource type="Resource" id="Resource_2mjri"]
+script = ExtResource("1_u7k6f")
+name = "Archer"
+count = 90
+loose = true
+unit_range = 30
+min_width = 4
+max_width = 28
+metadata/_custom_type_script = "uid://bb3jveljxopl8"
+
+[sub_resource type="Resource" id="Resource_j68fe"]
+script = ExtResource("1_u7k6f")
+name = "Handgunners"
+count = 60
+unit_range = 30
+min_width = 4
+max_width = 28
+metadata/_custom_type_script = "uid://bb3jveljxopl8"
+
+[resource]
+script = ExtResource("2_daxr2")
+units = Array[ExtResource("1_u7k6f")]([SubResource("Resource_bu77p"), SubResource("Resource_mw1wi"), SubResource("Resource_2mjri"), SubResource("Resource_j68fe")])
+metadata/_custom_type_script = "uid://d1xbn8tn0o73o"

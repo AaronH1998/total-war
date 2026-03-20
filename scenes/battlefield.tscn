@@ -1,0 +1,260 @@
+[gd_scene format=3 uid="uid://lmd3qn5hphbe"]
+
+[ext_resource type="Script" uid="uid://csmlncrrvy7qw" path="res://scenes/battlefield.gd" id="1_n6jt2"]
+[ext_resource type="Script" uid="uid://bb3jveljxopl8" path="res://resources/unit.gd" id="2_0jdch"]
+[ext_resource type="Resource" uid="uid://cdbwucih87ukn" path="res://resources/test_armies/karl_franz_small_army.tres" id="2_jsyt3"]
+[ext_resource type="Script" uid="uid://d1xbn8tn0o73o" path="res://resources/army.gd" id="3_5m24p"]
+[ext_resource type="Script" uid="uid://bmm6ntaw4tu0w" path="res://scenes/battlefield_camera.gd" id="4_jsyt3"]
+[ext_resource type="Shader" uid="uid://bx8uu3gqac3w3" path="res://shaders/deployment_zone.gdshader" id="5_ixbtv"]
+[ext_resource type="Texture2D" uid="uid://b146y7gnj4n0p" path="res://assets/textures/materials/1K/Poliigon_GrassPatchyGround_4585_BaseColor.jpg" id="5_lwkd3"]
+[ext_resource type="Texture2D" uid="uid://ditkrx0kj4n3j" path="res://assets/textures/materials/1K/Poliigon_GrassPatchyGround_4585_Normal.png" id="6_htbo0"]
+[ext_resource type="Texture2D" uid="uid://brmssd7a002ww" path="res://assets/textures/materials/HdrSkyMorning004_JPG_8K.jpg" id="7_htbo0"]
+
+[sub_resource type="Resource" id="Resource_xls7v"]
+script = ExtResource("2_0jdch")
+name = "Tyrion"
+is_lord = true
+metadata/_custom_type_script = "uid://bb3jveljxopl8"
+
+[sub_resource type="Resource" id="Resource_m445i"]
+script = ExtResource("2_0jdch")
+name = "Mage"
+metadata/_custom_type_script = "uid://bb3jveljxopl8"
+
+[sub_resource type="Resource" id="Resource_2npd2"]
+script = ExtResource("2_0jdch")
+name = "Lothern Sea Archer"
+count = 60
+unit_range = 20
+min_width = 4
+max_width = 28
+metadata/_custom_type_script = "uid://bb3jveljxopl8"
+
+[sub_resource type="Resource" id="Resource_3icaf"]
+script = ExtResource("3_5m24p")
+units = Array[ExtResource("2_0jdch")]([SubResource("Resource_xls7v"), SubResource("Resource_m445i"), SubResource("Resource_2npd2")])
+metadata/_custom_type_script = "uid://d1xbn8tn0o73o"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3avj7"]
+albedo_texture = ExtResource("5_lwkd3")
+normal_enabled = true
+normal_scale = 2.39
+normal_texture = ExtResource("6_htbo0")
+uv1_scale = Vector3(1000, 1000, 1000)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8ojwj"]
+material = SubResource("StandardMaterial3D_3avj7")
+size = Vector2(10000, 10000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ixbtv"]
+size = Vector3(200, 1, 200)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_htbo0"]
+render_priority = 0
+shader = ExtResource("5_ixbtv")
+shader_parameter/color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3avj7"]
+material = SubResource("ShaderMaterial_htbo0")
+size = Vector3(200, 1, 200)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_j68fe"]
+vertices = PackedVector3Array(-99.5, 0.5, -99.5, -99.5, 0.5, 99.5, 99.5, 0.5, 99.5, 99.5, 0.5, -99.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0jdch"]
+size = Vector3(200, 1, 200)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_htbo0"]
+panorama = ExtResource("7_htbo0")
+
+[sub_resource type="Sky" id="Sky_bu77p"]
+sky_material = SubResource("PanoramaSkyMaterial_htbo0")
+
+[sub_resource type="Environment" id="Environment_mw1wi"]
+background_mode = 2
+sky = SubResource("Sky_bu77p")
+ssil_enabled = true
+sdfgi_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.005
+volumetric_fog_albedo = Color(0.5529556, 0.55295557, 0.55295557, 1)
+volumetric_fog_length = 20.43
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ojwj"]
+size = Vector3(90, 1, 30)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ixbtv"]
+render_priority = 0
+shader = ExtResource("5_ixbtv")
+shader_parameter/color = Color(0, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_86tsl"]
+material = SubResource("ShaderMaterial_ixbtv")
+size = Vector3(90, 1, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5m24p"]
+size = Vector3(90, 1, 30)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_86tsl"]
+render_priority = 0
+shader = ExtResource("5_ixbtv")
+shader_parameter/color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lwkd3"]
+material = SubResource("ShaderMaterial_86tsl")
+size = Vector3(90, 1, 30)
+
+[node name="Battlefield" type="Node3D" unique_id=1577255082 node_paths=PackedStringArray("army_one_deployment_zone", "army_two_deployment_zone", "army_one_deployment_zone_shape", "army_two_deployment_zone_shape", "battlefield_army_one", "battlefield_army_two", "start_game_button", "end_game_display", "result_label", "camera", "unit_pickers", "ground_area_shape")]
+script = ExtResource("1_n6jt2")
+army_one = ExtResource("2_jsyt3")
+army_two = SubResource("Resource_3icaf")
+army_one_deployment_zone = NodePath("ArmyOneDeploymentZone")
+army_two_deployment_zone = NodePath("ArmyTwoDeploymentZone")
+army_one_deployment_zone_shape = NodePath("ArmyOneDeploymentZone/ArmyOneDeploymentZoneShape")
+army_two_deployment_zone_shape = NodePath("ArmyTwoDeploymentZone/ArmyTwoDeploymentZoneShape")
+battlefield_army_one = NodePath("NavigationRegion3D/ArmyOne")
+battlefield_army_two = NodePath("NavigationRegion3D/ArmyTwo")
+start_game_button = NodePath("CanvasLayer/StartGameButton")
+end_game_display = NodePath("CanvasLayer/EndGameDisplay")
+result_label = NodePath("CanvasLayer/EndGameDisplay/ResultLabel")
+camera = NodePath("BattlefieldCamera")
+unit_pickers = NodePath("CanvasLayer/Panel/UnitPickers")
+ground_area_shape = NodePath("GroundArea/CollisionShape3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=168174710]
+mesh = SubResource("PlaneMesh_8ojwj")
+
+[node name="GroundArea" type="Area3D" parent="." unique_id=773800481]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GroundArea" unique_id=1396092156]
+shape = SubResource("BoxShape3D_ixbtv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GroundArea" unique_id=1053008644]
+mesh = SubResource("BoxMesh_3avj7")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1738931357]
+navigation_mesh = SubResource("NavigationMesh_j68fe")
+
+[node name="Floor" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1511965059]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Floor" unique_id=1783461060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_0jdch")
+
+[node name="ArmyOne" type="Node3D" parent="NavigationRegion3D" unique_id=1539808555]
+
+[node name="ArmyTwo" type="Node3D" parent="NavigationRegion3D" unique_id=633154315]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=850907156]
+environment = SubResource("Environment_mw1wi")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=691683139]
+transform = Transform3D(1, 0, 0, 0, 0.92050487, 0.39073113, 0, -0.39073113, 0.92050487, 0, 0, 0)
+shadow_enabled = true
+
+[node name="ArmyOneDeploymentZone" type="Area3D" parent="." unique_id=1803569727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 56.342155)
+
+[node name="ArmyOneDeploymentZoneShape" type="CollisionShape3D" parent="ArmyOneDeploymentZone" unique_id=422828988]
+shape = SubResource("BoxShape3D_8ojwj")
+debug_color = Color(0.24856448, 0.6263243, 0.33805558, 0.41960785)
+
+[node name="ArmyOneDeploymentZoneOutline" type="MeshInstance3D" parent="ArmyOneDeploymentZone" unique_id=1033498371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4062004, 0)
+mesh = SubResource("BoxMesh_86tsl")
+
+[node name="ArmyTwoDeploymentZone" type="Area3D" parent="." unique_id=1594490043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -60.608444)
+
+[node name="ArmyTwoDeploymentZoneShape" type="CollisionShape3D" parent="ArmyTwoDeploymentZone" unique_id=1110465498]
+shape = SubResource("BoxShape3D_5m24p")
+debug_color = Color(0.99714774, 0, 0.22344062, 0.41960785)
+
+[node name="ArmyTwoDeploymentZoneOutline" type="MeshInstance3D" parent="ArmyTwoDeploymentZone" unique_id=2132779625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.73314285, 0)
+mesh = SubResource("BoxMesh_lwkd3")
+
+[node name="BattlefieldCamera" type="Camera3D" parent="." unique_id=1459838753]
+transform = Transform3D(1, 0, 0, 0, 0.7693996, 0.63876784, 0, -0.63876784, 0.7693996, 0, 47.299187, 110.59973)
+script = ExtResource("4_jsyt3")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=532511080]
+
+[node name="StartGameButton" type="Button" parent="CanvasLayer" unique_id=705510759]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -48.0
+offset_right = 48.0
+offset_bottom = 31.0
+grow_horizontal = 2
+text = "Start Battle"
+
+[node name="EndGameDisplay" type="Panel" parent="CanvasLayer" unique_id=71515132]
+visible = false
+custom_minimum_size = Vector2(200, 100)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -50.0
+offset_right = 100.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResultLabel" type="Label" parent="CanvasLayer/EndGameDisplay" unique_id=240950080]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -38.5
+offset_right = 38.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Victory"
+horizontal_alignment = 1
+
+[node name="RematchButton" type="Button" parent="CanvasLayer/EndGameDisplay" unique_id=1265562976]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -38.5
+offset_top = -31.0
+offset_right = 38.5
+grow_horizontal = 2
+grow_vertical = 0
+text = "Rematch"
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1673488037]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="UnitPickers" type="HBoxContainer" parent="CanvasLayer/Panel" unique_id=1802266247]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[connection signal="input_event" from="GroundArea" to="." method="_on_ground_area_input_event"]
+[connection signal="input_event" from="ArmyOneDeploymentZone" to="." method="_on_army_one_deployment_zone_input_event"]
+[connection signal="pressed" from="CanvasLayer/StartGameButton" to="." method="_on_start_game_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/EndGameDisplay/RematchButton" to="." method="_on_rematch_button_pressed"]

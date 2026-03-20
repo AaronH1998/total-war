@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bfwqbg2srsja3"]
+
+[ext_resource type="Script" uid="uid://dyutyu1yyytcg" path="res://scenes/unit_picker.gd" id="1_aw74c"]
+[ext_resource type="StyleBox" uid="uid://cyl62fr7v2y63" path="res://resources/green_health_bar.tres" id="1_rgv3h"]
+[ext_resource type="Texture2D" uid="uid://b8mcfkl43laqf" path="res://textures/sprites/placeholders/Square-0001.png" id="2_8a8ij"]
+[ext_resource type="StyleBox" uid="uid://ccqdr3k22yufd" path="res://resources/ammo_bar.tres" id="2_aw74c"]
+[ext_resource type="Texture2D" uid="uid://yu8l6jcc6rvd" path="res://icon.svg" id="3_r4a2t"]
+
+[node name="UnitPicker" type="Button" unique_id=1622907232 node_paths=PackedStringArray("outline", "health_bar")]
+clip_contents = true
+custom_minimum_size = Vector2(60, 120)
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_aw74c")
+outline = NodePath("Outline")
+health_bar = NodePath("Control/VBoxContainer/HealthBar")
+
+[node name="Outline" type="TextureRect" parent="." unique_id=1310840765]
+visible = false
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_8a8ij")
+
+[node name="Control" type="Control" parent="." unique_id=1282142510]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.8225
+offset_top = -50.0
+offset_right = 27.8225
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=417724462]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_r4a2t")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1145940842]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="HealthBar" type="ProgressBar" parent="Control/VBoxContainer" unique_id=1570167035]
+layout_mode = 2
+mouse_filter = 1
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+theme_override_styles/fill = ExtResource("1_rgv3h")
+value = 100.0
+
+[node name="AmmoBar" type="ProgressBar" parent="Control/VBoxContainer" unique_id=1128339954]
+visible = false
+custom_minimum_size = Vector2(0, 6.885)
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/fill = ExtResource("2_aw74c")
+value = 100.0
+show_percentage = false
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

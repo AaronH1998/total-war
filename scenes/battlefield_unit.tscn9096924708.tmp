@@ -1,0 +1,129 @@
+[gd_scene format=4 uid="uid://dugoxnjvu0ua"]
+
+[ext_resource type="Script" uid="uid://dq0loxrr4sbgw" path="res://scenes/battlefield_unit.gd" id="1_o7ajc"]
+[ext_resource type="Texture2D" uid="uid://yu8l6jcc6rvd" path="res://icon.svg" id="2_0op0c"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7cd8e"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_60ia3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0op0c"]
+albedo_texture = ExtResource("2_0op0c")
+billboard_mode = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_60ia3"]
+material = SubResource("StandardMaterial3D_0op0c")
+size = Vector2(2.45, 5.62)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_60ia3"]
+size = Vector3(2.5, 5.27, 0.1)
+
+[sub_resource type="Gradient" id="Gradient_0op0c"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_60ia3"]
+gradient = SubResource("Gradient_0op0c")
+width = 24
+height = 146
+fill_from = Vector2(1, 0)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_w06ml"]
+_surfaces = [{
+"aabb": AABB(-1.27047, -2.6279702, -0.61547005, 2.54094, 5.2559404, 1.2309401),
+"attribute_data": PackedByteArray("AAAAAAAAAACrqio/AAAAAKuqqj4AAAAAAACAPwAAAAAAAAAAAAAAP6uqKj8AAAA/q6qqPgAAAD8AAIA/AAAAP6uqqj4AAAAAAAAAAAAAAD+rqio/AAAAAKuqqj4AAAA/q6qqPgAAAD8AAAAAAACAP6uqKj8AAAA/q6qqPgAAgD+rqqo+AAAAP6uqKj8AAAA/q6oqPwAAAD8AAIA/AAAAP6uqqj4AAIA/q6oqPwAAgD+rqio/AACAPwAAgD8AAIA/"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAAEAAIAAgAEAAYAAQAFAAMAAwAFAAcACAAMAAoACgAMAA4ACQANAAsACwANAA8AEAAUABIAEgAUABYAEQAVABMAEwAVABcA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("w56iv6owKEByjx0/w56iP6owKEByjx2/w56iP6owKEByjx0/w56iv6owKEByjx2/w56iv6owKMByjx0/w56iP6owKMByjx2/w56iP6owKMByjx0/w56iv6owKMByjx2/w56iP6owKEByjx0/w56iv6owKEByjx2/w56iP6owKEByjx2/w56iv6owKEByjx0/w56iP6owKMByjx0/w56iv6owKMByjx2/w56iP6owKMByjx2/w56iv6owKMByjx0/w56iP6owKEByjx0/w56iv6owKMByjx0/w56iv6owKEByjx0/w56iP6owKMByjx0/w56iP6owKEByjx2/w56iv6owKMByjx2/w56iv6owKEByjx2/w56iP6owKMByjx2//3//f////7//////AAD/v/9//3////+//////wAA/7//f/9/////v/////8AAP+//3//f////7//////AAD/v///AID/////AAAAgP9//7///wCA/////wAAAID/f/+///8AgP////8AAACA/3//v///AID/////AAAAgP9//78AgP//AAD/vwCAAAD///+/AID//wAA/78AgAAA////vwCA//8AAP+/AIAAAP///78AgP//AAD/vwCAAAD///+/")
+}]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jyyio"]
+shading_mode = 0
+albedo_color = Color(0, 1, 0, 1)
+billboard_mode = 2
+
+[node name="BattlefieldUnit" type="CharacterBody3D" unique_id=1660024601 node_paths=PackedStringArray("navigation_agent", "navigation_timer", "collision_shape", "attack_range_shape", "attack_timer", "banner", "banner_shape", "ui_anchor", "marker", "banner_anchor", "individuals", "banner_outline")]
+collision_layer = 2
+script = ExtResource("1_o7ajc")
+navigation_agent = NodePath("NavigationAgent3D")
+navigation_timer = NodePath("NavigationTimer")
+collision_shape = NodePath("CollisionShape3D")
+attack_range_shape = NodePath("AttackRange/AttackRangeShape")
+attack_timer = NodePath("AttackTimer")
+banner = NodePath("Quad")
+banner_shape = NodePath("BannerArea/BannerShape")
+ui_anchor = NodePath("OverHeadInfoAnchor")
+marker = NodePath("BannerArea/Marker3D")
+banner_anchor = NodePath("BannerArea")
+individuals = NodePath("Individuals")
+banner_outline = NodePath("BannerArea/Outline")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1761133820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_7cd8e")
+debug_color = Color(0.6646766, 0.5077468, 0.19815269, 0.41960785)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1258156822]
+avoidance_enabled = true
+
+[node name="NavigationTimer" type="Timer" parent="." unique_id=757484938]
+wait_time = 0.5
+
+[node name="AttackRange" type="Area3D" parent="." unique_id=274811986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 4
+collision_mask = 2
+input_ray_pickable = false
+
+[node name="AttackRangeShape" type="CollisionShape3D" parent="AttackRange" unique_id=1782983785]
+shape = SubResource("SphereShape3D_60ia3")
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=1845068862]
+
+[node name="OverHeadInfoAnchor" type="Control" parent="." unique_id=1508341860]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Quad" type="MeshInstance3D" parent="." unique_id=1470059883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.40479, 0)
+mesh = SubResource("QuadMesh_60ia3")
+
+[node name="BannerArea" type="Area3D" parent="." unique_id=1748640689]
+
+[node name="BannerShape" type="CollisionShape3D" parent="BannerArea" unique_id=1395821255]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, 4.419835, 0)
+shape = SubResource("BoxShape3D_60ia3")
+debug_color = Color(0.34103233, 0.62139106, 3.85046e-07, 0.41960785)
+
+[node name="Marker3D" type="Marker3D" parent="BannerArea" unique_id=702607548]
+transform = Transform3D(1.023923, 0, 0, 0, 1.0239717, 0, 0, 0, 1.024, 0, 8.043092, 0)
+
+[node name="Banner" type="Sprite3D" parent="BannerArea" unique_id=967258878]
+transform = Transform3D(2.14, 0, 0, 0, 4.357, 0, 0, 0, 1.024, 0, 4.4427824, 0)
+visible = false
+modulate = Color(0, 1, 0, 1)
+billboard = 2
+texture = ExtResource("2_0op0c")
+
+[node name="Pole" type="Sprite3D" parent="BannerArea" unique_id=43499964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1325061, 0)
+billboard = 2
+texture = SubResource("GradientTexture2D_60ia3")
+
+[node name="Outline" type="MeshInstance3D" parent="BannerArea" unique_id=1966708840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4849243, 0)
+visible = false
+mesh = SubResource("ArrayMesh_w06ml")
+surface_material_override/0 = SubResource("StandardMaterial3D_jyyio")
+
+[node name="Individuals" type="Node3D" parent="." unique_id=1266135290]
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_velocity_computed"]
+[connection signal="timeout" from="NavigationTimer" to="." method="_on_navigation_timer_timeout"]
+[connection signal="body_entered" from="AttackRange" to="." method="_on_attack_range_body_entered"]
+[connection signal="body_exited" from="AttackRange" to="." method="_on_attack_range_body_exited"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
+[connection signal="input_event" from="BannerArea" to="." method="_on_input_event"]
